@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한화생명 AI 보험 상담</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #FF6B00;
+      --orange-light: #FF8C00;
+      --orange-pale: #FFF3E8;
+      --dark: #1A1A2E;
+      --text: #333;
+      --gray: #F4F4F4;
+      --gray2: #E8E8E8;
+      --border: #E0E0E0;
+      --white: #FFFFFF;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: #F0F2F5;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── 헤더 ── */
+    header {
+      background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);
+      color: white;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(255,107,0,0.3);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .header-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .header-title p {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 1px;
+    }
+
+    .header-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      background: #4ADE80;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── 메인 레이아웃 ── */
+    .main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 0;
+    }
+
+    /* ── 사이드바 ── */
+    .sidebar {
+      width: 260px;
+      background: white;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .product-list {
+      overflow-y: auto;
+      flex: 1;
+      padding: 8px;
+    }
+
+    .product-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 4px;
+      border: 1.5px solid transparent;
+    }
+
+    .product-card:hover {
+      background: var(--orange-pale);
+      border-color: var(--orange);
+    }
+
+    .product-card .category {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .product-card .name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+
+    .sidebar-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    /* ── 채팅 영역 ── */
+    .chat-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #F7F8FA;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── 웰컴 화면 ── */
+    .welcome {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 24px;
+      padding: 40px 20px;
+    }
+
+    .welcome-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #FF6B00, #FF8C00);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 8px 24px rgba(255,107,0,0.3);
+    }
+
+    .welcome h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark);
+      text-align: center;
+    }
+
+    .welcome p {
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+      line-height: 1.7;
+      max-width: 400px;
+    }
+
+    .quick-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      max-width: 500px;
+    }
+
+    .quick-btn {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: var(--orange-pale);
+    }
+
+    /* ── 메시지 버블 ── */
+    .message {
+      display: flex;
+      gap: 10px;
+      max-width: 78%;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message.bot {
+      align-self: flex-start;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .message.bot .avatar {
+      background: linear-gradient(135deg, #FF6B00, #FF8C00);
+    }
+
+    .message.user .avatar {
+      background: var(--dark);
+      font-size: 14px;
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      word-break: break-word;
+    }
+
+    .message.bot .bubble {
+      background: white;
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .message.user .bubble {
+      background: linear-gradient(135deg, #FF6B00, #FF8C00);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* ── 마크다운 스타일링 ── */
+    .bubble strong { font-weight: 700; color: var(--dark); }
+    .message.user .bubble strong { color: white; }
+    .bubble em { font-style: italic; }
+
+    .bubble ul, .bubble ol {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+
+    .bubble li { margin-bottom: 4px; }
+
+    .bubble table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .bubble th {
+      background: var(--orange-pale);
+      color: var(--orange);
+      font-weight: 700;
+      padding: 8px 10px;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+
+    .bubble td {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .bubble tr:nth-child(even) td { background: #FAFAFA; }
+
+    .bubble h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 12px 0 6px;
+      color: var(--orange);
+    }
+
+    .bubble p { margin-bottom: 6px; }
+    .bubble p:last-child { margin-bottom: 0; }
+
+    .bubble hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 10px 0;
+    }
+
+    /* ── 타이핑 인디케이터 ── */
+    .typing {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 16px;
+    }
+
+    .typing span {
+      width: 7px;
+      height: 7px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* ── 입력창 ── */
+    .input-area {
+      padding: 16px 20px;
+      background: white;
+      border-top: 1px solid var(--border);
+    }
+
+    .input-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      background: var(--gray);
+      border-radius: 16px;
+      padding: 10px 14px;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--orange);
+      background: white;
+    }
+
+    textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-family: inherit;
+      resize: none;
+      outline: none;
+      max-height: 120px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    textarea::placeholder { color: #AAAAAA; }
+
+    .send-btn {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #FF6B00, #FF8C00);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover { transform: scale(1.05); }
+    .send-btn:disabled { background: var(--gray2); cursor: not-allowed; transform: none; }
+
+    .send-btn svg { width: 16px; height: 16px; fill: white; }
+
+    .input-hint {
+      font-size: 11px;
+      color: #AAAAAA;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* ── 반응형 ── */
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .message { max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<header>
+  <div class="header-left">
+    <div class="logo">🔥</div>
+    <div class="header-title">
+      <h1>한화생명 AI 상담</h1>
+      <p>보험 전문 상담 챗봇 · 하나</p>
+    </div>
+  </div>
+  <div class="header-badge">
+    <div class="dot-live"></div>
+    <span>상담 중</span>
+  </div>
+</header>
+
+<!-- 본문 -->
+<div class="main">
+
+  <!-- 사이드바: 상품 목록 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">📋 보험 상품 목록</div>
+    <div class="product-list" id="productList">
+      <!-- JS로 채워짐 -->
+    </div>
+    <div class="sidebar-footer">
+      ℹ️ 상품명을 클릭하면 해당 상품에 대해 바로 질문할 수 있습니다.
+    </div>
+  </aside>
+
+  <!-- 채팅창 -->
+  <div class="chat-wrapper">
+    <div class="chat-messages" id="chatMessages">
+
+      <!-- 웰컴 화면 -->
+      <div class="welcome" id="welcomeScreen">
+        <div class="welcome-icon">🛡️</div>
+        <h2>안녕하세요, 하나입니다!</h2>
+        <p>한화생명 AI 보험 상담 챗봇입니다.<br/>고객님의 상황에 맞는 보험을 찾아드립니다.</p>
+        <div class="quick-buttons">
+          <button class="quick-btn" onclick="sendQuick('저에게 맞는 보험을 추천해 주세요')">💡 맞춤 보험 추천</button>
+          <button class="quick-btn" onclick="sendQuick('8가지 상품을 간략히 소개해 주세요')">📋 전체 상품 소개</button>
+          <button class="quick-btn" onclick="sendQuick('정기보험과 종신보험 차이가 뭔가요?')">🔍 정기 vs 종신 비교</button>
+          <button class="quick-btn" onclick="sendQuick('30대 직장인에게 필요한 보험은?')">👔 30대 필수 보험</button>
+          <button class="quick-btn" onclick="sendQuick('보험료를 낮추는 방법이 있나요?')">💰 보험료 절감 팁</button>
+          <button class="quick-btn" onclick="sendQuick('암보험 90일 면책기간이 뭔가요?')">❓ 면책기간 설명</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 입력창 -->
+    <div class="input-area">
+      <div class="input-box">
+        <textarea
+          id="userInput"
+          placeholder="궁금한 점을 입력하세요... (Shift+Enter로 줄바꿈)"
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+        </button>
+      </div>
+      <div class="input-hint">한화생명 공식 데이터 기반 · 실제 가입 시 가입 심사 결과에 따라 달라질 수 있습니다</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const chatMessages = document.getElementById('chatMessages');
+  const userInput = document.getElementById('userInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const welcomeScreen = document.getElementById('welcomeScreen');
+
+  let conversationHistory = [];
+  let isStreaming = false;
+
+  // ── 상품 목록 로드 ──
+  async function loadProducts() {
+    try {
+      const res = await fetch('/api/products');
+      const data = await res.json();
+      const list = document.getElementById('productList');
+      data.products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="category">${p.category}</div>
+          <div class="name">${p.name.replace('한화생명 ', '')}</div>
+        `;
+        card.onclick = () => sendQuick(`${p.name}에 대해 자세히 설명해 주세요`);
+        list.appendChild(card);
+      });
+    } catch (e) {
+      console.error('상품 목록 로드 실패:', e);
+    }
+  }
+
+  // ── 빠른 질문 ──
+  function sendQuick(text) {
+    userInput.value = text;
+    sendMessage();
+  }
+
+  // ── 엔터키 처리 ──
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  // ── textarea 자동 높이 ──
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+
+  // ── 메시지 전송 ──
+  async function sendMessage() {
+    const text = userInput.value.trim();
+    if (!text || isStreaming) return;
+
+    // 웰컴 화면 숨기기
+    if (welcomeScreen) welcomeScreen.style.display = 'none';
+
+    // 사용자 메시지 추가
+    appendMessage('user', text);
+    conversationHistory.push({ role: 'user', content: text });
+
+    userInput.value = '';
+    userInput.style.height = 'auto';
+    sendBtn.disabled = true;
+    isStreaming = true;
+
+    // 봇 메시지 버블 생성 (스트리밍용)
+    const botBubble = createBotBubble();
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: conversationHistory })
+      });
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let fullText = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n');
+
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const payload = line.slice(6);
+          if (payload === '[DONE]') break;
+
+          try {
+            const parsed = JSON.parse(payload);
+            if (parsed.error) {
+              botBubble.innerHTML = `⚠️ 오류가 발생했습니다: ${parsed.error}`;
+              break;
+            }
+            if (parsed.text) {
+              fullText += parsed.text;
+              botBubble.innerHTML = renderMarkdown(fullText);
+              scrollToBottom();
+            }
+          } catch {}
+        }
+      }
+
+      conversationHistory.push({ role: 'assistant', content: fullText });
+
+    } catch (e) {
+      botBubble.innerHTML = '⚠️ 서버와 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+    }
+
+    sendBtn.disabled = false;
+    isStreaming = false;
+    scrollToBottom();
+  }
+
+  // ── 사용자 메시지 DOM 생성 ──
+  function appendMessage(role, text) {
+    const msg = document.createElement('div');
+    msg.className = `message ${role}`;
+    msg.innerHTML = `
+      <div class="avatar">${role === 'user' ? '👤' : '🛡️'}</div>
+      <div class="bubble">${role === 'user' ? escapeHtml(text) : renderMarkdown(text)}</div>
+    `;
+    chatMessages.appendChild(msg);
+    scrollToBottom();
+    return msg.querySelector('.bubble');
+  }
+
+  // ── 봇 버블 생성 (스트리밍용) ──
+  function createBotBubble() {
+    const msg = document.createElement('div');
+    msg.className = 'message bot';
+    msg.innerHTML = `
+      <div class="avatar">🛡️</div>
+      <div class="bubble">
+        <div class="typing"><span></span><span></span><span></span></div>
+      </div>
+    `;
+    chatMessages.appendChild(msg);
+    scrollToBottom();
+    return msg.querySelector('.bubble');
+  }
+
+  // ── 마크다운 렌더링 ──
+  function renderMarkdown(text) {
+    return text
+      // 코드블록 제거 (인라인 코드만 처리)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      // 제목 (###, ##, #)
+      .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+      .replace(/^## (.+)$/gm, '<h3>$1</h3>')
+      .replace(/^# (.+)$/gm, '<h3>$1</h3>')
+      // 굵게
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      // 기울임
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      // 가로줄
+      .replace(/^---$/gm, '<hr/>')
+      // 표 (| ... |)
+      .replace(/(\|.+\|\n)+/g, renderTable)
+      // 목록 (- 또는 * 또는 숫자.)
+      .replace(/^(\d+)\. (.+)$/gm, '<li>$2</li>')
+      .replace(/^[-*] (.+)$/gm, '<li>$1</li>')
+      .replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`)
+      // 줄바꿈
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br/>')
+      .replace(/^(.+)$/, '<p>$1</p>')
+      .replace(/<p><\/p>/g, '');
+  }
+
+  function renderTable(match) {
+    const rows = match.trim().split('\n').filter(r => r.includes('|'));
+    let html = '<table>';
+    rows.forEach((row, i) => {
+      if (row.match(/^\|[-| :]+\|$/)) return; // 구분선 제거
+      const cells = row.split('|').filter(c => c !== '');
+      const tag = i === 0 ? 'th' : 'td';
+      html += '<tr>' + cells.map(c => `<${tag}>${c.trim()}</${tag}>`).join('') + '</tr>';
+    });
+    return html + '</table>';
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function scrollToBottom() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  // ── 초기화 ──
+  loadProducts();
+</script>
+</body>
+</html>
